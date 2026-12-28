@@ -12,7 +12,7 @@ jobs:
           $base = 'https://cef-builds.spotifycdn.com'
           $index = Invoke-RestMethod "$base/index.json"
           $ver = $index.windows64.versions | Where-Object channel -eq 'stable' | Select-Object -First 1
-          $file = $ver.files | Where-Object type -eq 'standard' | Select-Object -First 1
+          $file = $ver.files | Where-Object type -eq 'minimal' | Select-Object -First 1
           Invoke-WebRequest "$base/$([uri]::EscapeDataString($file.name))" -OutFile cef.tar.bz2
           if ((Get-FileHash cef.tar.bz2 -Algorithm SHA1).Hash -ne $file.sha1) { throw 'CEF checksum mismatch' }
           mkdir cefsdk
