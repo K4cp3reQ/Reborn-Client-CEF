@@ -4,7 +4,7 @@ jobs:
   build:
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download latest stable CEF
         shell: pwsh
         run: |
@@ -22,7 +22,7 @@ jobs:
         run: |
           cmake -S cef -B build-cef -G "Visual Studio 17 2022" -A x64 "-DCEF_ROOT=$PWD/cefsdk"
           cmake --build build-cef --config Release --target reborn-cef
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v4
         with:
           name: reborn-cef
           path: build-cef/Release/
