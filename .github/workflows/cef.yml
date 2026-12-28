@@ -1,0 +1,28 @@
+name: Build CEF prototype
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download latest stable CEF
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $base = 'https://cef-builds.spotifycdn.com'
+          $index = Invoke-RestMethod "$base/index.json"
+          $ver = $index.windows64.versions | Where-Object channel -eq 'stable' | Select-Object -First 1
+          $file = $ver.files | Where-Object type -eq 'standard' | Select-Object -First 1
+          Invoke-WebRequest "$base/$([uri]::EscapeDataString($file.name))" -OutFile cef.tar.bz2
+          if ((Get-FileHash cef.tar.bz2 -Algorithm SHA1).Hash -ne $file.sha1) { throw 'CEF checksum mismatch' }
+          mkdir cefsdk
+          tar -xjf cef.tar.bz2 -C cefsdk --strip-components=1
+      - name: Build
+        shell: pwsh
+        run: |
+          cmake -S cef -B build-cef -G "Visual Studio 17 2022" -A x64 "-DCEF_ROOT=$PWD/cefsdk"
+          cmake --build build-cef --config Release --target reborn-cef
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reborn-cef
+          path: build-cef/Release/
