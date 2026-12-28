@@ -1,14 +1,15 @@
 ![Reborn logo](https://i.imgur.com/DUZk08U.png)
 
-# Reborn-Client
+# Reborn-Client-CEF
 
-Windows desktop client for Counter-Strike: Reborn (C++20, Win32, WebView2).
+Windows desktop client for Counter-Strike: Reborn (C++20, Win32, CEF).
+!!W.I.P!!
 
 Handles web auth, `csreborn://` URI protocol (`inspect`, `connect`, `open`, `run`), SHA-256 game file verification, ECDSA P-256 signed updates, Workshop map sync, Steam Cloud config sync, friends/chat windows, and game launch.
 
 ## Layout
 
-- `src/` - Win32 host, WebView2 bridge, verifier, updater, cloud/workshop sync, unit tests (`tests.cpp`)
+- `src/` - Win32 host, CEF bridge, verifier, updater, cloud/workshop sync, unit tests (`tests.cpp`)
 - `ui/` - embedded HTML/CSS views
 - `assets/` - UI graphics and `manifest.tsv` (game file SHA-256 manifest)
 - `res/` - icon, app manifest, resource script (`assets.rc`)
